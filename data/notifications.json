@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "title": "Yêu cầu #1234 đã được tiếp nhận",
+    "message": "Trung tâm bảo hành đang xử lý yêu cầu của bạn.",
+    "time": "2 giờ trước"
+  },
+  {
+    "id": "2",
+    "title": "Lịch hẹn bảo hành",
+    "message": "Bạn có lịch hẹn vào ngày 10/10 lúc 14:00 tại chi nhánh Quận 1.",
+    "time": "Hôm qua"
+  },
+  {
+    "id": "3",
+    "title": "Yêu cầu #1234 đã hoàn tất",
+    "message": "Sản phẩm của bạn đã được sửa chữa và sẵn sàng nhận lại.",
+    "time": "3 ngày trước"
+  }
+]

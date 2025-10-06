@@ -41,3 +41,26 @@ app-example
 # generated native folders
 /ios
 /android
+
+
+# Node modules
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Expo
+.expo/
+
+# VSCode settings
+.vscode/
+
+# Log & cache
+*.log
+*.tmp
+.cache/
+
+# User data
+app/data/*.json
+!app/data/mock.json  # nếu bạn có file giả lập

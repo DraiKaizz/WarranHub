@@ -1,0 +1,26 @@
+[
+  {
+    "id": "2",
+    "icon": "chatbubble-ellipses-outline",
+    "label": "Gửi phản hồi",
+    "action": "feedback"
+  },
+  {
+    "id": "3",
+    "icon": "call-outline",
+    "label": "Liên hệ trung tâm bảo hành",
+    "action": "callCenter"
+  },
+  {
+    "id": "4",
+    "icon": "document-text-outline",
+    "label": "Chính sách & điều khoản",
+    "action": "policy"
+  },
+  {
+    "id": "5",
+    "icon": "log-out-outline",
+    "label": "Đăng xuất",
+    "action": "logout"
+  }
+]

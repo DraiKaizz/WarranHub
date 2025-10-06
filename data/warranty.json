@@ -1,0 +1,14 @@
+[
+  {
+    "orderCode": "DH001",
+    "productName": "Máy lạnh Panasonic",
+    "serviceDate": "2025-09-01",
+    "warrantyStatus": "Còn hiệu lực"
+  },
+  {
+    "orderCode": "DH002",
+    "productName": "Máy giặt LG",
+    "serviceDate": "2024-06-15",
+    "warrantyStatus": "Hết hạn"
+  }
+]

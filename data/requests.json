@@ -1,0 +1,18 @@
+[
+  {
+    "orderId": "DH001",
+    "productName": "Máy lạnh Panasonic",
+    "orderCode": "PNX-123456",
+    "issueDescription": "Máy lạnh không mát",
+    "status": "Đang xử lý",
+    "createdAt": "2025-10-05T08:30:00Z"
+  },
+  {
+    "orderId": "DH002",
+    "productName": "Máy giặt LG",
+    "orderCode": "LGW-789012",
+    "issueDescription": "Máy rung mạnh khi vắt",
+    "status": "Đã phản hồi",
+    "createdAt": "2025-10-03T14:20:00Z"
+  }
+]
