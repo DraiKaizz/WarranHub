@@ -19,6 +19,7 @@ type Product = {
   productName: string;
   serviceDate: string;
   warrantyStatus: string;
+  warrantyDays: number; // thêm trường số ngày bảo hành
 };
 
 type RequestItem = {
@@ -28,6 +29,21 @@ type RequestItem = {
   issueDescription: string;
   status: string;
   createdAt: string;
+};
+
+// Hàm tính số ngày bảo hành còn lại
+const getRemainingWarrantyDays = (product: Product) => {
+  if (!product.warrantyDays) return null;
+
+  const purchaseDate = new Date(product.serviceDate);
+  const expiryDate = new Date(purchaseDate);
+  expiryDate.setDate(expiryDate.getDate() + product.warrantyDays);
+
+  const today = new Date();
+  const diffTime = expiryDate.getTime() - today.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  return diffDays > 0 ? diffDays : 0;
 };
 
 export default function RequestScreen() {
@@ -42,11 +58,11 @@ export default function RequestScreen() {
   }, []);
 
   useEffect(() => {
-    const found = userProducts.find((p) => p.orderCode === selectedCode);
+    const found = (userProducts as Product[]).find((p) => p.orderCode === selectedCode);
     setSelectedProduct(found || null);
   }, [selectedCode]);
 
-  const sortedProducts = [...userProducts].sort(
+  const sortedProducts = [...(userProducts as Product[])].sort(
     (a, b) => new Date(b.serviceDate).getTime() - new Date(a.serviceDate).getTime()
   );
 
@@ -101,12 +117,29 @@ export default function RequestScreen() {
               {sortedProducts.map((item) => (
                 <Picker.Item
                   key={item.orderCode}
-                  label={`${item.productName} (${item.orderCode}) • Ngày mua: ${new Date(item.serviceDate).toLocaleDateString()}`}
+                  label={item.productName}
                   value={item.orderCode}
                 />
               ))}
             </Picker>
           </View>
+
+          {selectedProduct && (
+            <View style={{ marginBottom: 12 }}>
+              <Text style={[styles.label, { color: colors.text }]}>
+                Ngày mua: {new Date(selectedProduct.serviceDate).toLocaleDateString()}
+              </Text>
+              <Text style={[styles.label, { color: colors.text }]}>
+                Thời hạn bảo hành: {selectedProduct.warrantyDays} ngày
+              </Text>
+              <Text style={[styles.label, { color: colors.text }]}>
+                Còn lại: {getRemainingWarrantyDays(selectedProduct)} ngày
+              </Text>
+              <Text style={[styles.label, { color: colors.text }]}>
+                Trạng thái: {selectedProduct.warrantyStatus}
+              </Text>
+            </View>
+          )}
 
           <Text style={[styles.label, { color: colors.text }]}>Mô tả sự cố</Text>
           <TextInput
@@ -161,7 +194,7 @@ export default function RequestScreen() {
             <Text style={[styles.requestDesc, { color: colors.text }]}>
               {item.issueDescription}
             </Text>
-            <Text style={[styles.requestStatus, { color: '#999' }]}>
+            <Text style={[styles.requestStatus]}>
               {item.status} • {new Date(item.createdAt).toLocaleDateString()}
             </Text>
           </View>
@@ -172,17 +205,20 @@ export default function RequestScreen() {
 }
 
 const styles = StyleSheet.create({
-  wrapper: { flex: 1 },
+  wrapper: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 40,
+  },
   scroll: {
     flexGrow: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    gap: 20,
+    paddingBottom: 40,
   },
   title: {
     fontSize: 24,
     fontWeight: '700',
-    marginBottom: 20,
     textAlign: 'center',
   },
   subHeader: {
@@ -195,12 +231,13 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 420,
-    borderRadius: 20,
-    padding: 24,
+    borderRadius: 16,
+    padding: 20,
+    gap: 12,
     shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 3,
   },
   label: {
     fontSize: 14,
@@ -211,7 +248,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 10,
-    marginBottom: 16,
     overflow: 'hidden',
   },
   input: {
@@ -219,7 +255,7 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 10,
     padding: 12,
-    marginBottom: 16,
+    fontSize: 14,
   },
   textArea: {
     height: 100,
@@ -230,6 +266,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     marginTop: 10,
+    maxWidth: '100%',
   },
   buttonText: {
     color: '#fff',
@@ -241,7 +278,7 @@ const styles = StyleSheet.create({
     maxWidth: 420,
     borderRadius: 16,
     padding: 18,
-    marginBottom: 16,
+    gap: 6,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 6,
@@ -250,15 +287,14 @@ const styles = StyleSheet.create({
   requestTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 6,
   },
   requestDesc: {
     fontSize: 14,
     lineHeight: 20,
-    marginBottom: 4,
   },
   requestStatus: {
     fontSize: 12,
     textAlign: 'right',
+    color: '#999',
   },
 });
