@@ -19,7 +19,7 @@ type Product = {
   productName: string;
   serviceDate: string;
   warrantyStatus: string;
-  warrantyDays: number; // thêm trường số ngày bảo hành
+  warrantyDays: number;
 };
 
 type RequestItem = {
@@ -29,6 +29,7 @@ type RequestItem = {
   issueDescription: string;
   status: string;
   createdAt: string;
+  address: string; // thêm địa chỉ
 };
 
 // Hàm tính số ngày bảo hành còn lại
@@ -50,6 +51,7 @@ export default function RequestScreen() {
   const [selectedCode, setSelectedCode] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [issueDescription, setIssueDescription] = useState('');
+  const [address, setAddress] = useState(''); // state địa chỉ
   const [requests, setRequests] = useState<RequestItem[]>([]);
   const { colors } = useTheme();
 
@@ -67,8 +69,8 @@ export default function RequestScreen() {
   );
 
   const handleSubmit = () => {
-    if (!selectedProduct || !issueDescription) {
-      Alert.alert('Vui lòng chọn sản phẩm và mô tả sự cố');
+    if (!selectedProduct || !issueDescription || !address) {
+      Alert.alert('Vui lòng chọn sản phẩm, nhập mô tả sự cố và địa chỉ');
       return;
     }
 
@@ -84,11 +86,13 @@ export default function RequestScreen() {
       issueDescription,
       status: 'Đang xử lý',
       createdAt: new Date().toISOString(),
+      address,
     };
 
     setRequests([newRequest, ...requests]);
     setSelectedCode('');
     setIssueDescription('');
+    setAddress('');
   };
 
   return (
@@ -141,6 +145,19 @@ export default function RequestScreen() {
             </View>
           )}
 
+
+          <Text style={[styles.label, { color: colors.text }]}>Địa chỉ</Text>
+          <TextInput
+            style={[
+              styles.input,
+              { color: colors.text, backgroundColor: colors.background },
+            ]}
+            placeholder="Nhập địa chỉ của bạn"
+            placeholderTextColor="#999"
+            value={address}
+            onChangeText={setAddress}
+          />
+
           <Text style={[styles.label, { color: colors.text }]}>Mô tả sự cố</Text>
           <TextInput
             style={[
@@ -155,6 +172,8 @@ export default function RequestScreen() {
             multiline
             numberOfLines={4}
           />
+
+
 
           {selectedProduct && (
             <TouchableOpacity
@@ -193,6 +212,9 @@ export default function RequestScreen() {
             </Text>
             <Text style={[styles.requestDesc, { color: colors.text }]}>
               {item.issueDescription}
+            </Text>
+            <Text style={[styles.requestDesc, { color: colors.text }]}>
+              Địa chỉ: {item.address}
             </Text>
             <Text style={[styles.requestStatus]}>
               {item.status} • {new Date(item.createdAt).toLocaleDateString()}
